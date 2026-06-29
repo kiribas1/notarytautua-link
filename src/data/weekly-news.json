@@ -1,0 +1,78 @@
+{
+  "week": "2026-W27",
+  "generated": "2026-06-29",
+  "items": {
+    "en": [
+      { "title": "OECD Updates Global Minimum Tax Framework for Offshore Jurisdictions", "summary": "New Pillar Two guidelines clarify how offshore financial centers must adapt to the 15% global minimum corporate tax rate by 2027." },
+      { "title": "Hague Convention on Apostille Adds Three New Member States", "summary": "The Apostille Convention now covers 130 countries, streamlining cross-border document legalization for international businesses." },
+      { "title": "BVI Introduces Enhanced Beneficial Ownership Registry", "summary": "The British Virgin Islands launches a centralized public registry for corporate beneficial ownership, meeting FATF transparency standards." },
+      { "title": "Singapore Tightens AML Rules for Corporate Service Providers", "summary": "New regulations require enhanced due diligence for trust and company service providers handling offshore structures." },
+      { "title": "Panama Maritime Registry Surpasses 9,000 Registered Vessels", "summary": "Panama remains the world's largest flag state with continued growth in ship registrations under its open registry system." },
+      { "title": "EU Adopts New Directive on Cross-Border Corporate Restructuring", "summary": "The directive establishes harmonized rules for mergers, divisions, and seat transfers involving companies across EU member states." },
+      { "title": "Cayman Islands Updates Economic Substance Requirements", "summary": "Revised guidelines clarify reporting obligations for holding companies and IP-holding entities domiciled in the Cayman Islands." },
+      { "title": "International Notary Congress Highlights Digital Authentication Trends", "summary": "The biennial congress in Vienna showcased blockchain-based apostille systems and remote online notarization protocols." },
+      { "title": "FATF Grey List Review: Progress on Offshore Compliance Standards", "summary": "Several jurisdictions demonstrate improved regulatory frameworks for anti-money laundering and counter-terrorism financing." },
+      { "title": "Dubai Launches International Arbitration Hub for Cross-Border Disputes", "summary": "The DIFC Courts expand their jurisdiction to handle complex multi-jurisdictional commercial and maritime disputes." }
+    ],
+    "es": [
+      { "title": "La OCDE actualiza el marco fiscal minimo global para jurisdicciones offshore", "summary": "Las nuevas directrices del Pilar Dos clarifican como los centros financieros offshore deben adaptarse a la tasa minima del 15% para 2027." },
+      { "title": "El Convenio de La Haya sobre apostilla suma tres nuevos estados miembros", "summary": "El Convenio de Apostilla cubre ahora 130 paises, simplificando la legalizacion de documentos transfronterizos." },
+      { "title": "Las BVI introducen un registro mejorado de beneficiarios finales", "summary": "Las Islas Virgenes Britanicas lanzan un registro publico centralizado de titularidad real corporativa, cumpliendo estandares del GAFI." },
+      { "title": "Singapur endurece las reglas AML para proveedores de servicios corporativos", "summary": "Nuevas regulaciones exigen diligencia debida reforzada para proveedores de servicios fiduciarios y societarios offshore." },
+      { "title": "El registro maritimo de Panama supera los 9.000 buques registrados", "summary": "Panama sigue siendo el mayor estado de pabellon del mundo con crecimiento continuo en registros de buques." },
+      { "title": "La UE adopta nueva directiva sobre reestructuracion corporativa transfronteriza", "summary": "La directiva establece reglas armonizadas para fusiones, escisiones y traslados de sede entre estados miembros de la UE." },
+      { "title": "Las Islas Caiman actualizan los requisitos de sustancia economica", "summary": "Las directrices revisadas clarifican las obligaciones de reporte para holdings y entidades de propiedad intelectual." },
+      { "title": "Congreso Internacional de Notarios destaca tendencias en autenticacion digital", "summary": "El congreso bienal en Viena presento sistemas de apostilla basados en blockchain y protocolos de notarizacion remota." },
+      { "title": "Revision de la lista gris del GAFI: avances en estandares de cumplimiento offshore", "summary": "Varias jurisdicciones demuestran marcos regulatorios mejorados para la lucha contra el lavado de dinero." },
+      { "title": "Dubai lanza un centro de arbitraje internacional para disputas transfronterizas", "summary": "Los tribunales del DIFC amplian su jurisdiccion para manejar disputas comerciales y maritimas multijurisdiccionales." }
+    ],
+    "zh": [
+      { "title": "经合组织更新离岸司法管辖区全球最低税框架", "summary": "新的支柱二指南阐明离岸金融中心如何在2027年前适应15%的全球最低企业税率。" },
+      { "title": "海牙认证公约新增三个成员国", "summary": "认证公约现覆盖130个国家，简化国际企业的跨境文件合法化流程。" },
+      { "title": "英属维尔京群岛推出增强型受益所有权登记", "summary": "英属维尔京群岛推出集中式公开企业受益所有权登记系统，符合FATF透明度标准。" },
+      { "title": "新加坡收紧企业服务提供商反洗钱规则", "summary": "新法规要求处理离岸架构的信托和企业服务提供商进行加强尽职调查。" },
+      { "title": "巴拿马海事登记处注册船舶超过9000艘", "summary": "巴拿马仍是全球最大的船旗国，其开放登记系统下的船舶注册持续增长。" },
+      { "title": "欧盟通过跨境企业重组新指令", "summary": "该指令为涉及欧盟成员国之间公司合并、分立和注册地转移建立了统一规则。" },
+      { "title": "开曼群岛更新经济实质要求", "summary": "修订后的指南阐明了在开曼群岛注册的控股公司和知识产权实体的报告义务。" },
+      { "title": "国际公证人大会聚焦数字认证趋势", "summary": "在维也纳举行的双年大会展示了基于区块链的认证系统和远程在线公证协议。" },
+      { "title": "FATF灰名单审查：离岸合规标准取得进展", "summary": "多个司法管辖区展示了改进的反洗钱和反恐融资监管框架。" },
+      { "title": "迪拜成立跨境争议国际仲裁中心", "summary": "DIFC法院扩大管辖权，处理复杂的多司法管辖区商业和海事争议。" }
+    ],
+    "ru": [
+      { "title": "ОЭСР обновляет глобальную минимальную налоговую базу для офшорных юрисдикций", "summary": "Новые руководства второго компонента уточняют, как офшорные финансовые центры должны адаптироваться к минимальной ставке 15% к 2027 году." },
+      { "title": "Гаагская конвенция об апостиле добавляет три новых государства-члена", "summary": "Конвенция об апостиле теперь охватывает 130 стран, упрощая легализацию документов для международного бизнеса." },
+      { "title": "БВО внедряют улучшенный реестр бенефициарных владельцев", "summary": "Британские Виргинские Острова запускают централизованный публичный реестр корпоративного бенефициарного владения по стандартам ФАТФ." },
+      { "title": "Сингапур ужесточает правила ПОД для корпоративных сервисных провайдеров", "summary": "Новые правила требуют усиленной проверки благонадёжности для трастовых и корпоративных провайдеров, работающих с офшорными структурами." },
+      { "title": "Морской реестр Панамы превышает 9000 зарегистрированных судов", "summary": "Панама остаётся крупнейшим государством флага в мире с продолжающимся ростом регистрации судов." },
+      { "title": "ЕС принимает новую директиву о трансграничной корпоративной реструктуризации", "summary": "Директива устанавливает гармонизированные правила для слияний, разделений и переносов местонахождения между государствами ЕС." },
+      { "title": "Каймановы Острова обновляют требования экономической субстанции", "summary": "Пересмотренные руководства уточняют обязательства отчётности для холдингов и компаний-владельцев ИС на Каймановых Островах." },
+      { "title": "Международный нотариальный конгресс освещает тренды цифровой аутентификации", "summary": "Двухгодичный конгресс в Вене представил системы апостилирования на блокчейне и протоколы дистанционной нотаризации." },
+      { "title": "Обзор серого списка ФАТФ: прогресс в офшорных стандартах соответствия", "summary": "Несколько юрисдикций демонстрируют улучшенные нормативные рамки для борьбы с отмыванием денег." },
+      { "title": "Дубай запускает международный арбитражный центр для трансграничных споров", "summary": "Суды DIFC расширяют юрисдикцию для рассмотрения сложных многоюрисдикционных коммерческих и морских споров." }
+    ],
+    "pt": [
+      { "title": "OCDE atualiza marco fiscal minimo global para jurisdicoes offshore", "summary": "Novas diretrizes do Pilar Dois esclarecem como centros financeiros offshore devem se adaptar a taxa minima de 15% ate 2027." },
+      { "title": "Convencao de Haia sobre apostila adiciona tres novos estados membros", "summary": "A Convencao da Apostila agora cobre 130 paises, simplificando a legalizacao de documentos transfronteiricos." },
+      { "title": "BVI introduz registro aprimorado de beneficiarios finais", "summary": "As Ilhas Virgens Britanicas lancam registro publico centralizado de titularidade real corporativa, atendendo padroes do GAFI." },
+      { "title": "Singapura endurece regras AML para provedores de servicos corporativos", "summary": "Novas regulamentacoes exigem diligencia reforcada para provedores de servicos fiduciarios que lidam com estruturas offshore." },
+      { "title": "Registro maritimo do Panama ultrapassa 9.000 navios registrados", "summary": "O Panama continua sendo o maior estado de bandeira do mundo com crescimento continuo em registros de embarcacoes." },
+      { "title": "UE adota nova diretiva sobre reestruturacao corporativa transfronteirica", "summary": "A diretiva estabelece regras harmonizadas para fusoes, cisoes e transferencias de sede entre estados membros da UE." },
+      { "title": "Ilhas Cayman atualizam requisitos de substancia economica", "summary": "Diretrizes revisadas esclarecem obrigacoes de relatorio para holdings e entidades de propriedade intelectual nas Ilhas Cayman." },
+      { "title": "Congresso Internacional de Notarios destaca tendencias em autenticacao digital", "summary": "O congresso bienal em Viena apresentou sistemas de apostila baseados em blockchain e protocolos de notarizacao remota." },
+      { "title": "Revisao da lista cinza do GAFI: progresso nos padroes de conformidade offshore", "summary": "Diversas jurisdicoes demonstram marcos regulatorios aprimorados para combate a lavagem de dinheiro." },
+      { "title": "Dubai lanca centro de arbitragem internacional para disputas transfronteiricas", "summary": "Os tribunais do DIFC expandem jurisdicao para lidar com disputas comerciais e maritimas multijurisdicionais complexas." }
+    ],
+    "ar": [
+      { "title": "منظمة التعاون والتنمية تحدث إطار الحد الأدنى الضريبي العالمي للولايات القضائية الخارجية", "summary": "توضح إرشادات الركيزة الثانية الجديدة كيف يجب على المراكز المالية الخارجية التكيف مع معدل الضريبة الأدنى 15% بحلول 2027." },
+      { "title": "اتفاقية لاهاي للتصديق تضيف ثلاث دول أعضاء جديدة", "summary": "تغطي اتفاقية التصديق الآن 130 دولة، مما يبسط تقنين المستندات العابرة للحدود للأعمال الدولية." },
+      { "title": "جزر العذراء البريطانية تطلق سجلاً محسناً للملكية النفعية", "summary": "تطلق جزر العذراء البريطانية سجلاً عاماً مركزياً للملكية النفعية للشركات وفقاً لمعايير مجموعة العمل المالي." },
+      { "title": "سنغافورة تشدد قواعد مكافحة غسل الأموال لمقدمي الخدمات المؤسسية", "summary": "تتطلب اللوائح الجديدة العناية الواجبة المعززة لمقدمي خدمات الأمانة والشركات التي تتعامل مع الهياكل الخارجية." },
+      { "title": "سجل بنما البحري يتجاوز 9000 سفينة مسجلة", "summary": "تظل بنما أكبر دولة علم في العالم مع استمرار نمو تسجيل السفن في نظام التسجيل المفتوح." },
+      { "title": "الاتحاد الأوروبي يعتمد توجيهاً جديداً لإعادة الهيكلة المؤسسية العابرة للحدود", "summary": "يضع التوجيه قواعد منسقة للاندماجات والتقسيمات ونقل المقر بين الدول الأعضاء في الاتحاد الأوروبي." },
+      { "title": "جزر كايمان تحدث متطلبات الجوهر الاقتصادي", "summary": "توضح الإرشادات المعدلة التزامات الإبلاغ للشركات القابضة وكيانات الملكية الفكرية المقيمة في جزر كايمان." },
+      { "title": "المؤتمر الدولي للموثقين يسلط الضوء على اتجاهات المصادقة الرقمية", "summary": "عرض المؤتمر نصف السنوي في فيينا أنظمة التصديق القائمة على البلوكتشين وبروتوكولات التوثيق عن بُعد." },
+      { "title": "مراجعة القائمة الرمادية لمجموعة العمل المالي: تقدم في معايير الامتثال الخارجية", "summary": "تُظهر عدة ولايات قضائية أطراً تنظيمية محسنة لمكافحة غسل الأموال وتمويل الإرهاب." },
+      { "title": "دبي تطلق مركز تحكيم دولي للنزاعات العابرة للحدود", "summary": "توسع محاكم مركز دبي المالي الدولي اختصاصها للتعامل مع النزاعات التجارية والبحرية المعقدة متعددة الولايات." }
+    ]
+  }
+}

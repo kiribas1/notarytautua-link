@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FortuneWheel from '../../components/FortuneWheel.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="离岸法律中心 - 公证与法律门户 | 国际公司法与税法"
+  description="关于离岸公证服务、国际公司法、税收优惠管辖区以及全球商业法律框架的专业见解。"
+  lang="zh"
+>
+  <Fragment slot="logo">Offshore Legal Hub</Fragment>
+  <Fragment slot="footer-name">离岸法律中心 – Tautua家族倡议</Fragment>
+
+  <section class="nt-hero">
+    <div class="nt-hero-bg"></div>
+    <div class="nt-hero-content">
+      <h1 class="nt-title">离岸法律中心</h1>
+      <p class="nt-name">公证与法律门户</p>
+      <p class="nt-lead">关于离岸公证服务、国际公司法、税收优惠管辖区以及全球商业法律框架的专业见解。</p>
+      <div class="nt-stats">
+        <div class="nt-stat"><span class="nt-stat-value">180+</span><span class="nt-stat-label">管辖区</span></div>
+        <div class="nt-stat"><span class="nt-stat-value">海牙</span><span class="nt-stat-label">公约</span></div>
+        <div class="nt-stat"><span class="nt-stat-value">专家</span><span class="nt-stat-label">分析</span></div>
+      </div>
+      <p class="nt-family">Tautua家族倡议</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">广告位 - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>&#9878;&#65039; 离岸公证服务</h2>
+      <p>跨司法管辖区的国际公证、认证和文件鉴定。跨境合法化程序的专业指导。</p>
+    </article>
+    <article class="card">
+      <h2>&#127963;&#65039; 公司法与设立</h2>
+      <p>IBC、LLC、基金会和离岸公司结构。国际商业实体的全面合规指南。</p>
+    </article>
+    <article class="card">
+      <h2>&#128176; 税法与优化</h2>
+      <p>税收优惠管辖区、避免双重征税协定和转让定价。全球税收框架和优化策略分析。</p>
+    </article>
+    <article class="card">
+      <h2>&#127754; 海事与海商法</h2>
+      <p>船舶登记、船旗国、海事留置权和保赔保险。开放登记制度和海事法规的深入分析。</p>
+    </article>
+    <article class="card">
+      <h2>&#128220; 国际条约与公约</h2>
+      <p>海牙公约、双边协议和司法互助条约。国际文件认可框架的最新动态。</p>
+    </article>
+    <article class="card">
+      <h2>&#128269; 尽职调查与反洗钱</h2>
+      <p>KYC、反洗钱、受益所有权和合规框架。跨管辖区监管合规的最佳实践。</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">广告位 - Google AdSense</div>
+
+  <FortuneWheel lang="zh" />
+
+  <div class="ad-slot">广告位 - Google AdSense</div>
+
+  <WeeklyNews lang="zh" />
+
+  <div class="ad-slot">广告位 - Google AdSense</div>
+</BaseLayout>
+
+<style>
+  .nt-hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .nt-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212,168,83,.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,168,83,.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(245,230,200,.05) 0%, transparent 60%),
+                #0a0c12;
+  }
+  .nt-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 60px 24px;
+  }
+  .nt-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .nt-name {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #d4a853, #f5e6c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .nt-lead {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.75);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 28px;
+  }
+  .nt-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .nt-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .nt-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #d4a853;
+  }
+  .nt-stat-label {
+    font-size: .8rem;
+    color: rgba(245,230,200,.45);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .nt-family {
+    font-size: .8rem;
+    color: rgba(212,168,83,.35);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .nt-title { font-size: 2.2rem; }
+    .nt-name { font-size: 1.3rem; }
+    .nt-lead { font-size: .95rem; }
+    .nt-stats { gap: 20px; }
+    .nt-stat-value { font-size: 1.2rem; }
+  }
+</style>

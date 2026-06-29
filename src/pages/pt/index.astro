@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FortuneWheel from '../../components/FortuneWheel.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="Centro Juridico Offshore - Portal de Notariado e Direito | Direito Corporativo e Internacional"
+  description="Analises especializadas sobre servicos notariais offshore, direito corporativo internacional, jurisdicoes com vantagens fiscais e marcos legais para negocios globais."
+  lang="pt"
+>
+  <Fragment slot="logo">Offshore Legal Hub</Fragment>
+  <Fragment slot="footer-name">Offshore Legal Hub – Uma iniciativa da familia Tautua</Fragment>
+
+  <section class="nt-hero">
+    <div class="nt-hero-bg"></div>
+    <div class="nt-hero-content">
+      <h1 class="nt-title">Centro Juridico Offshore</h1>
+      <p class="nt-name">Portal de Notariado e Direito</p>
+      <p class="nt-lead">Analises especializadas sobre servicos notariais offshore, direito corporativo internacional, jurisdicoes com vantagens fiscais e marcos legais para negocios globais.</p>
+      <div class="nt-stats">
+        <div class="nt-stat"><span class="nt-stat-value">180+</span><span class="nt-stat-label">Jurisdicoes</span></div>
+        <div class="nt-stat"><span class="nt-stat-value">Haia</span><span class="nt-stat-label">Convencao</span></div>
+        <div class="nt-stat"><span class="nt-stat-value">Analise</span><span class="nt-stat-label">Especializada</span></div>
+      </div>
+      <p class="nt-family">Uma iniciativa da familia Tautua</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Espaco Publicitario - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>&#9878;&#65039; Servicos Notariais Offshore</h2>
+      <p>Notarizacao internacional, apostila e autenticacao de documentos em diversas jurisdicoes. Orientacao especializada em procedimentos de legalizacao transfronteirica.</p>
+    </article>
+    <article class="card">
+      <h2>&#127963;&#65039; Direito Societario e Constituicao</h2>
+      <p>IBC, LLC, fundacoes e estruturas societarias offshore. Guia completo de conformidade para entidades empresariais internacionais.</p>
+    </article>
+    <article class="card">
+      <h2>&#128176; Direito Tributario e Otimizacao</h2>
+      <p>Jurisdicoes com vantagens fiscais, tratados contra dupla tributacao e precos de transferencia. Analise de marcos tributarios globais e estrategias de otimizacao.</p>
+    </article>
+    <article class="card">
+      <h2>&#127754; Direito Maritimo e do Almirantado</h2>
+      <p>Registro de embarcacoes, estados de bandeira, onus maritimos e cobertura P&I. Analise aprofundada de sistemas de registro aberto e regulamentacoes maritimas.</p>
+    </article>
+    <article class="card">
+      <h2>&#128220; Tratados e Convencoes Internacionais</h2>
+      <p>Convencao de Haia, acordos bilaterais e tratados de assistencia juridica mutua. Atualizacoes sobre marcos de reconhecimento internacional de documentos.</p>
+    </article>
+    <article class="card">
+      <h2>&#128269; Diligencia Devida e AML</h2>
+      <p>KYC, combate a lavagem de dinheiro, titularidade beneficiaria e marcos de conformidade. Melhores praticas para conformidade regulatoria em diversas jurisdicoes.</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">Espaco Publicitario - Google AdSense</div>
+
+  <FortuneWheel lang="pt" />
+
+  <div class="ad-slot">Espaco Publicitario - Google AdSense</div>
+
+  <WeeklyNews lang="pt" />
+
+  <div class="ad-slot">Espaco Publicitario - Google AdSense</div>
+</BaseLayout>
+
+<style>
+  .nt-hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .nt-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212,168,83,.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,168,83,.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(245,230,200,.05) 0%, transparent 60%),
+                #0a0c12;
+  }
+  .nt-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 60px 24px;
+  }
+  .nt-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .nt-name {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #d4a853, #f5e6c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .nt-lead {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.75);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 28px;
+  }
+  .nt-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .nt-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .nt-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #d4a853;
+  }
+  .nt-stat-label {
+    font-size: .8rem;
+    color: rgba(245,230,200,.45);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .nt-family {
+    font-size: .8rem;
+    color: rgba(212,168,83,.35);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .nt-title { font-size: 2.2rem; }
+    .nt-name { font-size: 1.3rem; }
+    .nt-lead { font-size: .95rem; }
+    .nt-stats { gap: 20px; }
+    .nt-stat-value { font-size: 1.2rem; }
+  }
+</style>

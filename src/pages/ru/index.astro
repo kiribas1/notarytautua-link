@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FortuneWheel from '../../components/FortuneWheel.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="Офшорный юридический центр - Портал нотариата и права | Международное корпоративное и налоговое право"
+  description="Экспертный анализ офшорных нотариальных услуг, международного корпоративного права, юрисдикций с налоговыми преимуществами и правовых рамок для глобального бизнеса."
+  lang="ru"
+>
+  <Fragment slot="logo">Offshore Legal Hub</Fragment>
+  <Fragment slot="footer-name">Офшорный юридический центр – Инициатива семьи Таутуа</Fragment>
+
+  <section class="nt-hero">
+    <div class="nt-hero-bg"></div>
+    <div class="nt-hero-content">
+      <h1 class="nt-title">Офшорный юридический центр</h1>
+      <p class="nt-name">Портал нотариата и права</p>
+      <p class="nt-lead">Экспертный анализ офшорных нотариальных услуг, международного корпоративного права, юрисдикций с налоговыми преимуществами и правовых рамок для глобального бизнеса.</p>
+      <div class="nt-stats">
+        <div class="nt-stat"><span class="nt-stat-value">180+</span><span class="nt-stat-label">Юрисдикций</span></div>
+        <div class="nt-stat"><span class="nt-stat-value">Гаагская</span><span class="nt-stat-label">Конвенция</span></div>
+        <div class="nt-stat"><span class="nt-stat-value">Экспертный</span><span class="nt-stat-label">Анализ</span></div>
+      </div>
+      <p class="nt-family">Инициатива семьи Таутуа</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Рекламное место - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>&#9878;&#65039; Офшорные нотариальные услуги</h2>
+      <p>Международная нотаризация, апостилирование и аутентификация документов в различных юрисдикциях. Экспертное руководство по процедурам трансграничной легализации.</p>
+    </article>
+    <article class="card">
+      <h2>&#127963;&#65039; Корпоративное право и регистрация</h2>
+      <p>IBC, LLC, фонды и офшорные корпоративные структуры. Комплексное руководство по соблюдению требований для международных бизнес-структур.</p>
+    </article>
+    <article class="card">
+      <h2>&#128176; Налоговое право и оптимизация</h2>
+      <p>Юрисдикции с налоговыми преимуществами, соглашения об избежании двойного налогообложения и трансфертное ценообразование. Анализ глобальных налоговых рамок и стратегий оптимизации.</p>
+    </article>
+    <article class="card">
+      <h2>&#127754; Морское и адмиралтейское право</h2>
+      <p>Регистрация судов, государства флага, морские залоги и покрытие P&I. Углублённый анализ систем открытого реестра и морского регулирования.</p>
+    </article>
+    <article class="card">
+      <h2>&#128220; Международные договоры и конвенции</h2>
+      <p>Гаагская конвенция, двусторонние соглашения и договоры о взаимной правовой помощи. Обновления о рамках международного признания документов.</p>
+    </article>
+    <article class="card">
+      <h2>&#128269; Должная осмотрительность и ПОД</h2>
+      <p>KYC, противодействие отмыванию денег, бенефициарное владение и рамки соответствия. Лучшие практики регуляторного соответствия в различных юрисдикциях.</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">Рекламное место - Google AdSense</div>
+
+  <FortuneWheel lang="ru" />
+
+  <div class="ad-slot">Рекламное место - Google AdSense</div>
+
+  <WeeklyNews lang="ru" />
+
+  <div class="ad-slot">Рекламное место - Google AdSense</div>
+</BaseLayout>
+
+<style>
+  .nt-hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .nt-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212,168,83,.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,168,83,.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(245,230,200,.05) 0%, transparent 60%),
+                #0a0c12;
+  }
+  .nt-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 60px 24px;
+  }
+  .nt-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .nt-name {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #d4a853, #f5e6c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .nt-lead {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.75);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 28px;
+  }
+  .nt-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .nt-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .nt-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #d4a853;
+  }
+  .nt-stat-label {
+    font-size: .8rem;
+    color: rgba(245,230,200,.45);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .nt-family {
+    font-size: .8rem;
+    color: rgba(212,168,83,.35);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .nt-title { font-size: 2.2rem; }
+    .nt-name { font-size: 1.3rem; }
+    .nt-lead { font-size: .95rem; }
+    .nt-stats { gap: 20px; }
+    .nt-stat-value { font-size: 1.2rem; }
+  }
+</style>

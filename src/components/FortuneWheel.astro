@@ -1,0 +1,368 @@
+---
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const labels: Record<string, Record<string, string>> = {
+  en: { title: 'Legal Wheel of Fortune', subtitle: 'Spin the wheel and test your legal knowledge', spin: 'SPIN', spinAgain: 'Spin Again', correct: 'Correct!', wrong: 'Not quite.', theAnswer: 'The answer is', score: 'Score' },
+  es: { title: 'Ruleta Legal de la Fortuna', subtitle: 'Gira la ruleta y pon a prueba tus conocimientos legales', spin: 'GIRAR', spinAgain: 'Girar de Nuevo', correct: 'Correcto!', wrong: 'No exactamente.', theAnswer: 'La respuesta es', score: 'Puntuacion' },
+  zh: { title: '法律幸运转盘', subtitle: '转动转盘，测试您的法律知识', spin: '旋转', spinAgain: '再转一次', correct: '正确！', wrong: '不太对。', theAnswer: '答案是', score: '得分' },
+  ru: { title: 'Юридическое колесо фортуны', subtitle: 'Вращайте колесо и проверьте свои юридические знания', spin: 'КРУТИТЬ', spinAgain: 'Крутить снова', correct: 'Правильно!', wrong: 'Не совсем.', theAnswer: 'Правильный ответ', score: 'Счёт' },
+  pt: { title: 'Roda da Fortuna Juridica', subtitle: 'Gire a roda e teste seus conhecimentos juridicos', spin: 'GIRAR', spinAgain: 'Girar Novamente', correct: 'Correto!', wrong: 'Nao exatamente.', theAnswer: 'A resposta e', score: 'Pontuacao' },
+  ar: { title: 'عجلة الحظ القانونية', subtitle: 'أدر العجلة واختبر معرفتك القانونية', spin: 'أدر', spinAgain: 'أدر مرة أخرى', correct: 'صحيح!', wrong: 'ليس تماماً.', theAnswer: 'الإجابة هي', score: 'النتيجة' },
+};
+
+const topicLabels: Record<string, string[]> = {
+  en: ['Notary Law', 'Corporate Law', 'Tax Law', 'Maritime Law', 'IP Law', 'Contract Law', 'International Law', 'Criminal Law'],
+  es: ['Derecho Notarial', 'Derecho Societario', 'Derecho Fiscal', 'Derecho Maritimo', 'Propiedad Intelectual', 'Derecho Contractual', 'Derecho Internacional', 'Derecho Penal'],
+  zh: ['公证法', '公司法', '税法', '海商法', '知识产权法', '合同法', '国际法', '刑法'],
+  ru: ['Нотариальное право', 'Корпоративное право', 'Налоговое право', 'Морское право', 'ИС право', 'Договорное право', 'Международное право', 'Уголовное право'],
+  pt: ['Direito Notarial', 'Direito Societario', 'Direito Tributario', 'Direito Maritimo', 'Propriedade Intelectual', 'Direito Contratual', 'Direito Internacional', 'Direito Penal'],
+  ar: ['قانون التوثيق', 'قانون الشركات', 'القانون الضريبي', 'القانون البحري', 'الملكية الفكرية', 'قانون العقود', 'القانون الدولي', 'القانون الجنائي'],
+};
+
+const t = labels[lang] || labels.en;
+const topics = topicLabels[lang] || topicLabels.en;
+const tJson = JSON.stringify(t);
+const topicsJson = JSON.stringify(topics);
+---
+
+<section class="fw-section" id="fortune-wheel">
+  <div class="fw-container">
+    <h2 class="fw-title">{t.title}</h2>
+    <p class="fw-subtitle">{t.subtitle}</p>
+    <p class="fw-score-display">{t.score}: <strong id="fw-score">0</strong></p>
+
+    <div class="fw-wheel-wrapper">
+      <div class="fw-pointer"></div>
+      <div class="fw-wheel" id="fw-wheel">
+        {topics.map((topic: string, i: number) => (
+          <div class="fw-segment" data-index={i}>
+            <span class="fw-segment-label">{topic}</span>
+          </div>
+        ))}
+      </div>
+      <button class="fw-spin-btn" id="fw-spin-btn">{t.spin}</button>
+    </div>
+
+    <div class="fw-question-area fw-hidden" id="fw-question-area">
+      <div class="fw-topic-badge" id="fw-topic-badge"></div>
+      <p class="fw-question-text" id="fw-question-text"></p>
+      <div class="fw-options" id="fw-options"></div>
+      <div class="fw-feedback fw-hidden" id="fw-feedback"></div>
+      <button class="fw-next-btn" id="fw-next-btn" onclick="location.reload()">{t.spinAgain}</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ tJson, topicsJson }}>
+const t = JSON.parse(tJson);
+const topicNames = JSON.parse(topicsJson);
+
+const questionBank = {
+  0: [ // Notary Law
+    { q: "What is a notary's primary function?", a: "Authenticate documents", opts: ["Authenticate documents", "Prosecute criminals", "Draft legislation", "Serve as a judge"] },
+    { q: "What is an apostille?", a: "International document certification under Hague Convention", opts: ["A notary's personal stamp", "International document certification under Hague Convention", "A type of legal appeal", "A court fee receipt"] },
+    { q: "What is a jurat?", a: "Certificate stating when and where an oath was taken", opts: ["Certificate stating when and where an oath was taken", "A type of jury selection", "A notary's desk", "A legal penalty"] },
+    { q: "What does 'notarization' formally verify?", a: "Identity of signers and voluntariness of signing", opts: ["The legal validity of a contract", "Identity of signers and voluntariness of signing", "Tax compliance of a document", "Criminal background of parties"] },
+  ],
+  1: [ // Corporate Law
+    { q: "What is a shelf company?", a: "Pre-registered dormant company", opts: ["Pre-registered dormant company", "A retail business", "A bankrupt corporation", "A government agency"] },
+    { q: "What does IBC stand for in offshore law?", a: "International Business Company", opts: ["International Business Company", "Internal Banking Commission", "Integrated Business Certificate", "International Bar Council"] },
+    { q: "What is a registered agent?", a: "A person or firm designated to receive legal documents on behalf of a company", opts: ["A spy working for a government", "A person or firm designated to receive legal documents on behalf of a company", "A corporate tax auditor", "A company's CEO"] },
+    { q: "What is corporate veil piercing?", a: "Holding shareholders personally liable for company debts", opts: ["Dissolving a company", "Holding shareholders personally liable for company debts", "Changing a company's name", "Merging two corporations"] },
+  ],
+  2: [ // Tax Law
+    { q: "What is a tax haven?", a: "Low/zero tax jurisdiction", opts: ["Low/zero tax jurisdiction", "An IRS office", "A charitable organization", "A government subsidy program"] },
+    { q: "What is transfer pricing?", a: "Pricing of transactions between related entities across jurisdictions", opts: ["Pricing of transactions between related entities across jurisdictions", "The cost of transferring bank funds", "Real estate appraisal method", "Stock market valuation technique"] },
+    { q: "What is a Double Taxation Agreement (DTA)?", a: "Treaty preventing income from being taxed in two countries", opts: ["Treaty preventing income from being taxed in two countries", "A law requiring double tax payments", "An agreement between two tax agencies", "A penalty for tax evasion"] },
+    { q: "What is BEPS in international taxation?", a: "Base Erosion and Profit Shifting", opts: ["Base Erosion and Profit Shifting", "Basic Economic Policy Standards", "Banking and Export Processing Systems", "Bilateral Exchange of Payment Services"] },
+  ],
+  3: [ // Maritime Law
+    { q: "What flag state has the most registered ships?", a: "Panama", opts: ["Panama", "United States", "United Kingdom", "Japan"] },
+    { q: "What is a flag of convenience?", a: "Registering a ship in a country different from the owner's nationality", opts: ["A pirate flag", "Registering a ship in a country different from the owner's nationality", "The national flag flown at port", "A signal flag for distress"] },
+    { q: "What is a maritime lien?", a: "A claim against a vessel for debts or damages", opts: ["A claim against a vessel for debts or damages", "A shipping company's credit line", "A dock permit", "A type of anchor"] },
+    { q: "What is the Jones Act?", a: "US law requiring domestic shipping to use US-built, US-flagged vessels", opts: ["A maritime insurance policy", "US law requiring domestic shipping to use US-built, US-flagged vessels", "International piracy prosecution treaty", "A fishing rights regulation"] },
+  ],
+  4: [ // IP Law
+    { q: "How long does a patent typically last?", a: "20 years", opts: ["20 years", "5 years", "50 years", "Indefinitely"] },
+    { q: "What is the Madrid Protocol?", a: "International trademark registration system", opts: ["A spy agreement", "International trademark registration system", "A maritime safety code", "A tax treaty framework"] },
+    { q: "What is the difference between a trademark and a patent?", a: "Trademarks protect brand identifiers; patents protect inventions", opts: ["Trademarks protect brand identifiers; patents protect inventions", "They are the same thing", "Patents are for logos, trademarks for devices", "Trademarks last longer than patents"] },
+    { q: "What does WIPO stand for?", a: "World Intellectual Property Organization", opts: ["World Intellectual Property Organization", "World International Police Office", "Western Industrial Patent Office", "Worldwide Internet Protection Order"] },
+  ],
+  5: [ // Contract Law
+    { q: "What is 'force majeure'?", a: "Unforeseeable circumstances clause", opts: ["Unforeseeable circumstances clause", "A military contract", "A type of insurance", "A corporate merger technique"] },
+    { q: "What is 'consideration' in contract law?", a: "Something of value exchanged between parties", opts: ["Thinking carefully about a deal", "Something of value exchanged between parties", "A judge's opinion", "A waiting period before signing"] },
+    { q: "What makes a contract voidable?", a: "One party was coerced, misled, or lacked capacity", opts: ["It was signed on a holiday", "One party was coerced, misled, or lacked capacity", "It involves more than two parties", "It was not notarized"] },
+    { q: "What is an arbitration clause?", a: "Provision requiring disputes to be resolved by arbitrators rather than courts", opts: ["A clause allowing contract cancellation", "Provision requiring disputes to be resolved by arbitrators rather than courts", "A pricing adjustment mechanism", "A confidentiality requirement"] },
+  ],
+  6: [ // International Law
+    { q: "What is the Hague Convention?", a: "Treaty for international document recognition", opts: ["Treaty for international document recognition", "A military alliance", "A trade agreement", "An environmental protocol"] },
+    { q: "What is mutual legal assistance (MLA)?", a: "Cooperation between countries in criminal investigations", opts: ["A type of legal insurance", "Cooperation between countries in criminal investigations", "A lawyer referral service", "A court mediation process"] },
+    { q: "What is the principle of comity?", a: "Mutual recognition and respect between national legal systems", opts: ["Mutual recognition and respect between national legal systems", "A rule about polite court behavior", "A tax sharing agreement", "Diplomatic immunity for lawyers"] },
+    { q: "What is an extradition treaty?", a: "Agreement to surrender persons accused of crimes to another jurisdiction", opts: ["Agreement to surrender persons accused of crimes to another jurisdiction", "A trade agreement between nations", "A mutual defense pact", "An immigration policy"] },
+  ],
+  7: [ // Criminal Law
+    { q: "What is AML?", a: "Anti-Money Laundering", opts: ["Anti-Money Laundering", "Advanced Maritime Law", "Automated Mutual Lending", "Alternative Market Licensing"] },
+    { q: "What is KYC?", a: "Know Your Customer", opts: ["Keep Your Cash", "Know Your Customer", "Key Yield Certificate", "Kiribati Youth Council"] },
+    { q: "What is a Suspicious Activity Report (SAR)?", a: "Filing alerting authorities to potential financial crimes", opts: ["Filing alerting authorities to potential financial crimes", "A corporate annual report", "A police incident report", "A customs declaration form"] },
+    { q: "What is the penalty for beneficial ownership non-disclosure in most jurisdictions?", a: "Fines and potential imprisonment", opts: ["No penalty", "Fines and potential imprisonment", "Community service only", "Loss of voting rights"] },
+  ],
+};
+
+let score = 0;
+let spinning = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+document.getElementById('fw-spin-btn').addEventListener('click', () => {
+  if (spinning) return;
+  spinning = true;
+
+  const wheel = document.getElementById('fw-wheel');
+  const btn = document.getElementById('fw-spin-btn');
+  btn.style.pointerEvents = 'none';
+  btn.style.opacity = '0.5';
+
+  // Hide question area if visible
+  document.getElementById('fw-question-area').classList.add('fw-hidden');
+
+  // Random segment (0-7)
+  const segment = Math.floor(Math.random() * 8);
+  // Each segment is 45deg. We want the pointer (at top) to land on the segment.
+  // Segment 0 is at 0deg center = 22.5deg
+  // Segment N center = N * 45 + 22.5
+  // We spin multiple full rotations + offset to land on segment
+  const segmentAngle = segment * 45 + 22.5;
+  const totalRotation = 360 * 5 + (360 - segmentAngle); // 5 full spins + offset
+
+  wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+  wheel.style.transform = `rotate(${totalRotation}deg)`;
+
+  setTimeout(() => {
+    spinning = false;
+    showQuestion(segment);
+  }, 4200);
+});
+
+function showQuestion(topicIndex) {
+  const questions = questionBank[topicIndex];
+  const q = questions[Math.floor(Math.random() * questions.length)];
+
+  const area = document.getElementById('fw-question-area');
+  area.classList.remove('fw-hidden');
+
+  document.getElementById('fw-topic-badge').textContent = topicNames[topicIndex];
+  document.getElementById('fw-question-text').textContent = q.q;
+
+  const optsEl = document.getElementById('fw-options');
+  optsEl.innerHTML = '';
+  const feedback = document.getElementById('fw-feedback');
+  feedback.classList.add('fw-hidden');
+  document.getElementById('fw-next-btn').classList.add('fw-hidden');
+
+  const shuffledOpts = shuffle(q.opts);
+  let answered = false;
+
+  shuffledOpts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'fw-opt-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      const isCorrect = opt === q.a;
+
+      // Disable all buttons
+      optsEl.querySelectorAll('.fw-opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === q.a) b.classList.add('fw-opt-correct');
+        if (b === btn && !isCorrect) b.classList.add('fw-opt-wrong');
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('fw-score').textContent = score;
+        feedback.innerHTML = '<span class="fw-fb-icon fw-fb-yes">&#10003;</span> ' + t.correct;
+        feedback.className = 'fw-feedback fw-fb-green';
+      } else {
+        feedback.innerHTML = '<span class="fw-fb-icon fw-fb-no">&#10007;</span> ' + t.wrong + ' ' + t.theAnswer + ': <strong>' + q.a + '</strong>';
+        feedback.className = 'fw-feedback fw-fb-red';
+      }
+
+      document.getElementById('fw-next-btn').classList.remove('fw-hidden');
+    });
+    optsEl.appendChild(btn);
+  });
+
+  // Scroll to question area
+  area.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+
+<style>
+  .fw-section {
+    padding: 48px 0;
+    border-top: 1px solid rgba(212,168,83,.1);
+  }
+  .fw-container { max-width: 720px; margin: 0 auto; padding: 0 20px; text-align: center; }
+  .fw-title {
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 8px;
+    background: linear-gradient(135deg, #d4a853, #f5e6c8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .fw-subtitle { color: rgba(245,230,200,.5); font-size: .95rem; margin-bottom: 12px; }
+  .fw-score-display { color: rgba(245,230,200,.5); font-size: .9rem; margin-bottom: 28px; }
+  .fw-score-display strong { color: #d4a853; font-size: 1.1rem; }
+
+  .fw-wheel-wrapper {
+    position: relative;
+    width: 320px; height: 320px;
+    margin: 0 auto 32px;
+  }
+  .fw-pointer {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 24px solid #d4a853;
+    z-index: 10;
+    filter: drop-shadow(0 2px 6px rgba(212,168,83,.5));
+  }
+  .fw-wheel {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid rgba(212,168,83,.4);
+    box-shadow: 0 0 40px rgba(212,168,83,.15), inset 0 0 30px rgba(0,0,0,.3);
+    background: #0a0c12;
+  }
+  .fw-segment {
+    position: absolute;
+    width: 50%; height: 50%;
+    top: 0; left: 50%;
+    transform-origin: 0% 100%;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    display: flex; align-items: flex-start; justify-content: flex-start;
+    padding: 12px 0 0 8px;
+  }
+  .fw-segment:nth-child(1) { transform: rotate(-67.5deg) skewY(-45deg); background: rgba(212,168,83,.35); }
+  .fw-segment:nth-child(2) { transform: rotate(-22.5deg) skewY(-45deg); background: rgba(180,140,60,.3); }
+  .fw-segment:nth-child(3) { transform: rotate(22.5deg) skewY(-45deg); background: rgba(212,168,83,.25); }
+  .fw-segment:nth-child(4) { transform: rotate(67.5deg) skewY(-45deg); background: rgba(180,140,60,.2); }
+  .fw-segment:nth-child(5) { transform: rotate(112.5deg) skewY(-45deg); background: rgba(212,168,83,.35); }
+  .fw-segment:nth-child(6) { transform: rotate(157.5deg) skewY(-45deg); background: rgba(180,140,60,.3); }
+  .fw-segment:nth-child(7) { transform: rotate(202.5deg) skewY(-45deg); background: rgba(212,168,83,.25); }
+  .fw-segment:nth-child(8) { transform: rotate(247.5deg) skewY(-45deg); background: rgba(180,140,60,.2); }
+
+  .fw-segment-label {
+    font-size: .55rem; font-weight: 700; color: #f5e6c8;
+    text-transform: uppercase; letter-spacing: .04em;
+    transform: skewY(45deg) rotate(22.5deg);
+    transform-origin: center;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0,0,0,.6);
+    pointer-events: none;
+  }
+
+  .fw-spin-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4a853, #c49a48);
+    color: #0a0c12;
+    font-size: 1rem; font-weight: 800;
+    border: 3px solid rgba(245,230,200,.3);
+    cursor: pointer;
+    z-index: 5;
+    transition: all .2s;
+    font-family: inherit;
+    letter-spacing: .05em;
+    box-shadow: 0 4px 16px rgba(212,168,83,.3);
+  }
+  .fw-spin-btn:hover {
+    background: linear-gradient(135deg, #e6c078, #d4a853);
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 6px 24px rgba(212,168,83,.4);
+  }
+
+  .fw-hidden { display: none !important; }
+
+  .fw-question-area {
+    margin-top: 24px;
+    background: rgba(212,168,83,.04);
+    border: 1px solid rgba(212,168,83,.12);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: left;
+  }
+  .fw-topic-badge {
+    display: inline-block;
+    background: rgba(212,168,83,.15);
+    border: 1px solid rgba(212,168,83,.25);
+    color: #d4a853;
+    font-size: .8rem; font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    letter-spacing: .03em;
+  }
+  .fw-question-text {
+    font-size: 1.15rem; font-weight: 600;
+    color: rgba(245,230,200,.95);
+    margin-bottom: 20px; line-height: 1.5;
+    text-align: center;
+  }
+  .fw-options { display: grid; gap: 10px; }
+  .fw-opt-btn {
+    display: block; width: 100%; padding: 14px 18px; text-align: left;
+    background: rgba(255,255,255,.03); border: 1px solid rgba(212,168,83,.12);
+    border-radius: 10px; color: rgba(245,230,200,.8); font-size: .95rem;
+    cursor: pointer; transition: all .2s; font-family: inherit;
+  }
+  .fw-opt-btn:hover:not(:disabled) {
+    background: rgba(212,168,83,.08); border-color: rgba(212,168,83,.3);
+  }
+  .fw-opt-btn:disabled { cursor: default; opacity: .7; }
+  .fw-opt-correct {
+    background: rgba(34,197,94,.12) !important; border-color: rgba(34,197,94,.4) !important;
+    color: #86efac !important; opacity: 1 !important;
+  }
+  .fw-opt-wrong {
+    background: rgba(239,68,68,.12) !important; border-color: rgba(239,68,68,.4) !important;
+    color: #fca5a5 !important; opacity: 1 !important;
+  }
+  .fw-feedback {
+    margin-top: 16px; padding: 14px 18px; border-radius: 10px;
+    font-size: .92rem; line-height: 1.5;
+  }
+  .fw-fb-green { background: rgba(34,197,94,.08); color: #86efac; border: 1px solid rgba(34,197,94,.2); }
+  .fw-fb-red { background: rgba(239,68,68,.08); color: #fca5a5; border: 1px solid rgba(239,68,68,.2); }
+  .fw-fb-icon { font-weight: 700; margin-right: 6px; }
+  .fw-next-btn {
+    display: block; width: 100%; margin-top: 16px; padding: 14px;
+    background: linear-gradient(135deg, #d4a853, #c49a48); color: #0a0c12;
+    border: none; border-radius: 10px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; font-family: inherit;
+  }
+  .fw-next-btn:hover { background: linear-gradient(135deg, #e6c078, #d4a853); transform: translateY(-1px); }
+
+  @media (max-width: 400px) {
+    .fw-wheel-wrapper { width: 260px; height: 260px; }
+    .fw-wheel { width: 260px; height: 260px; }
+    .fw-spin-btn { width: 60px; height: 60px; font-size: .85rem; }
+    .fw-segment-label { font-size: .45rem; }
+  }
+</style>
